@@ -1,0 +1,436 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "User-owned AETHER operating system preferences and safety controls (no PII stored in Firestore).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the settings owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Preferred operator display name."
+        },
+        "activeModel": {
+          "type": "string",
+          "enum": ["gemini-4-hydrogen", "gemini-3.5-flash-lite"],
+          "description": "Selected server-side Gemini model identifier."
+        },
+        "thinkingLevel": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"],
+          "description": "Reasoning depth policy for AETHER Core."
+        },
+        "requireApprovalForMemory": {
+          "type": "boolean",
+          "description": "Always require explicit user confirmation before writing memory."
+        },
+        "requireApprovalForConsequential": {
+          "type": "boolean",
+          "description": "Require explicit confirmation for high-impact or irreversible operations."
+        },
+        "maxRetries": {
+          "type": "integer",
+          "description": "Maximum bounded retry count for agent execution steps (1-3)."
+        },
+        "reducedMotion": {
+          "type": "boolean",
+          "description": "Reduce canvas and interface transitions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "activeModel",
+        "thinkingLevel",
+        "requireApprovalForMemory",
+        "requireApprovalForConsequential",
+        "maxRetries",
+        "reducedMotion",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A user workspace grouping tasks, scoped memories, and digital artifacts.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "paused", "archived"]
+        },
+        "accent": {
+          "type": "string",
+          "enum": ["cyan", "violet", "emerald", "amber"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "summary", "status", "accent", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A structured multi-step task managed by AETHER Core with verifiable progress.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["queued", "planned", "running", "awaiting_approval", "completed", "failed", "halted"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "assignedAgent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "steps": {
+          "type": "array",
+          "description": "Bounded list of up to 20 structured task steps."
+        },
+        "verificationSummary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "retryCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "title",
+        "description",
+        "status",
+        "priority",
+        "assignedAgent",
+        "steps",
+        "verificationSummary",
+        "retryCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MemoryRecord": {
+      "title": "MemoryRecord",
+      "description": "Explicitly user-approved long-term memory entry (inspectable, editable, deletable).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "category": {
+          "type": "string",
+          "enum": ["preference", "project", "note", "decision"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list of up to 10 short topic tags."
+        },
+        "approvedByUser": {
+          "type": "boolean"
+        },
+        "sensitivity": {
+          "type": "string",
+          "enum": ["standard", "sensitive"]
+        },
+        "source": {
+          "type": "string",
+          "enum": ["user", "agent_proposed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "category",
+        "title",
+        "content",
+        "tags",
+        "approvedByUser",
+        "sensitivity",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "A short-term conversational workspace session.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "activeAgent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "messageCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "title",
+        "activeAgent",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual message inside a user's conversation thread.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "threadId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant", "system"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "agentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "modelUsed": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "citations": {
+          "type": "array",
+          "description": "Bounded list of up to 20 source citations."
+        },
+        "planSummary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "threadId",
+        "role",
+        "content",
+        "agentId",
+        "modelUsed",
+        "citations",
+        "planSummary",
+        "verified",
+        "createdAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable auditable log entry for agent runs, memory operations, approvals, and safety halts.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actor": {
+          "type": "string",
+          "enum": ["user", "aether_core", "planner", "researcher", "builder", "memory_agent", "safety_gate"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["chat", "task", "memory", "research", "safety", "settings", "system"]
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["success", "denied", "error", "halted", "pending_approval"]
+        },
+        "requiresApproval": {
+          "type": "boolean"
+        },
+        "approved": {
+          "type": "boolean"
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "actor",
+        "category",
+        "action",
+        "outcome",
+        "requiresApproval",
+        "approved",
+        "details",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Owner-scoped AETHER user settings and safety configuration."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Owner-scoped AETHER projects."
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Owner-scoped multi-step tasks optionally linked to a verified owned project."
+    },
+    "/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryRecord" },
+      "description": "Owner-scoped explicitly approved long-term memories."
+    },
+    "/threads/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Owner-scoped short-term conversation threads."
+    },
+    "/threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to an owned conversation thread."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Append-only auditable activity log scoped to the owner."
+    }
+  }
+}

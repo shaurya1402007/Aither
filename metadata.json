@@ -1,0 +1,6 @@
+{
+  "name": "AETHER",
+  "description": "Multimodal agentic personal AI operating system with structured task planning, grounded research, user-controlled memory, and explicit safety controls.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

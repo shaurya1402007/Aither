@@ -1,0 +1,505 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #000000;
+    color: #071426;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  [role="button"],
+  a,
+  input,
+  textarea,
+  select {
+    outline-color: rgba(2, 132, 199, 0.65);
+  }
+
+  option {
+    background-color: #f0f7fc;
+    color: #071426;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* HD optical text clarity over crystal-clear glass */
+.hd-glass-title {
+  text-shadow: 0 1px 16px rgba(255, 255, 255, 0.58);
+}
+
+/* Crisp sky-and-water fallback gradient while HD wallpaper loads */
+.aether-spatial-bg {
+  background-color: #9ecce8;
+  background-image:
+    radial-gradient(65% 55% at 18% 14%, rgba(224, 242, 254, 0.9) 0%, rgba(158, 204, 232, 0) 68%),
+    radial-gradient(55% 50% at 85% 22%, rgba(56, 189, 248, 0.45) 0%, rgba(158, 204, 232, 0) 70%),
+    radial-gradient(55% 48% at 50% 92%, rgba(14, 116, 144, 0.52) 0%, rgba(158, 204, 232, 0) 68%),
+    linear-gradient(180deg, #cce8fa 0%, #6bb7d8 52%, #1e7ea3 100%);
+}
+
+/* ==========================================================================
+   TRUE HD CRYSTAL LIQUID GLASS MATERIAL SYSTEM
+   Ultra-transparent optical refraction + beveled specular glass rims
+   ========================================================================== */
+
+/* Primary Spatial Window — crystal-clear plate glass (16-26% opacity) */
+.glass-window {
+  background: linear-gradient(
+    138deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(240, 249, 255, 0.16) 38%,
+    rgba(255, 255, 255, 0.12) 68%,
+    rgba(224, 242, 254, 0.24) 100%
+  );
+  backdrop-filter: blur(18px) saturate(200%) brightness(1.06);
+  -webkit-backdrop-filter: blur(18px) saturate(200%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.88),
+    inset 1px 0 1px rgba(255, 255, 255, 0.44),
+    inset 0 -1px 2px rgba(7, 28, 56, 0.14),
+    0 26px 76px rgba(6, 24, 48, 0.24);
+}
+
+/* Floating Top Spatial Chrome Bar — pure refractive crystal capsule */
+.glass-chrome-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(240, 249, 255, 0.20) 55%,
+    rgba(255, 255, 255, 0.26) 100%
+  );
+  backdrop-filter: blur(20px) saturate(210%) brightness(1.08);
+  -webkit-backdrop-filter: blur(20px) saturate(210%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+    inset 0 -1px 1px rgba(7, 28, 56, 0.10),
+    0 14px 36px rgba(6, 24, 48, 0.18);
+}
+
+/* Detached Floating Spatial Navigation Rail & Right Quick Capsule */
+.glass-rail {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(240, 249, 255, 0.18) 50%,
+    rgba(224, 242, 254, 0.26) 100%
+  );
+  backdrop-filter: blur(20px) saturate(205%) brightness(1.06);
+  -webkit-backdrop-filter: blur(20px) saturate(205%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.90),
+    inset 1px 0 1px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 2px rgba(7, 28, 56, 0.12),
+    0 20px 54px rgba(6, 24, 48, 0.20);
+}
+
+/* Secondary Translucent Crystal Cards inside the Window */
+.glass-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.40) 0%,
+    rgba(248, 252, 255, 0.22) 55%,
+    rgba(240, 249, 255, 0.30) 100%
+  );
+  backdrop-filter: blur(16px) saturate(185%) brightness(1.05);
+  -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.88),
+    inset 0 -1px 1px rgba(7, 28, 56, 0.08),
+    0 10px 30px rgba(6, 24, 48, 0.12);
+}
+
+/* Interactive Clear Crystal Glass Buttons & Controls */
+.glass-control {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(240, 249, 255, 0.24) 100%
+  );
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    0 4px 14px rgba(6, 24, 48, 0.09);
+}
+
+.glass-control:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.64) 0%,
+    rgba(240, 249, 255, 0.42) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.88);
+}
+
+/* Elevated Floating Modals, Spotlight Command Centre & Live Voice HUD */
+.glass-modal {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(240, 249, 255, 0.42) 55%,
+    rgba(232, 245, 255, 0.52) 100%
+  );
+  backdrop-filter: blur(28px) saturate(215%) brightness(1.06);
+  -webkit-backdrop-filter: blur(28px) saturate(215%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    0 32px 84px rgba(6, 24, 48, 0.26);
+}
+
+/* Crystal Glass Input Fields */
+.glass-input {
+  background: rgba(255, 255, 255, 0.44);
+  backdrop-filter: blur(12px) saturate(165%);
+  -webkit-backdrop-filter: blur(12px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  box-shadow:
+    inset 0 1px 2px rgba(6, 24, 48, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.glass-input:focus {
+  border-color: rgba(2, 132, 199, 0.72);
+  background: rgba(255, 255, 255, 0.68);
+}
+
+/* Crisp refractive optical halo rings */
+.vision-concentric-rings {
+  background-image:
+    radial-gradient(circle at 50% 42%, transparent 22%, rgba(255, 255, 255, 0.24) 22.3%, transparent 22.8%),
+    radial-gradient(circle at 50% 42%, transparent 36%, rgba(255, 255, 255, 0.18) 36.3%, transparent 36.8%),
+    radial-gradient(circle at 50% 42%, transparent 50%, rgba(255, 255, 255, 0.12) 50.3%, transparent 50.8%);
+}
+
+/* Precision glass scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(7, 20, 38, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(7, 20, 38, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   AETHER NEXT-GEN JARVIS OBSIDIAN & LIQUID-CHROME DESIGN SYSTEM
+   Deep pure-black (#000000) & midnight obsidian planes with metallic chrome
+   hairlines, specular highlights, and electric cyan/blue/violet accents.
+   Avoids heavy backdrop-filter over active WebGL orb canvas for crisp 60fps.
+   ========================================================================== */
+
+.aether-jarvis-dark {
+  color: #f4f4f8;
+  color-scheme: dark;
+}
+
+.aether-jarvis-dark option {
+  background-color: #090c14;
+  color: #f4f4f8;
+}
+
+.aether-jarvis-dark .hd-glass-title {
+  color: #ffffff;
+  text-shadow: 0 0 28px rgba(56, 189, 248, 0.22);
+}
+
+/* Primary Spatial Window — pure deep obsidian frame, zero blur over 3D orb */
+.aether-jarvis-dark .glass-window {
+  background: linear-gradient(
+    165deg,
+    rgba(10, 13, 22, 0.72) 0%,
+    rgba(3, 5, 10, 0.80) 48%,
+    rgba(6, 8, 16, 0.78) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 28px 90px rgba(0, 0, 0, 0.85);
+}
+
+/* Floating Top Spatial Chrome Bar */
+.aether-jarvis-dark .glass-chrome-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 18, 28, 0.88) 0%,
+    rgba(7, 10, 18, 0.90) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 38px rgba(0, 0, 0, 0.78);
+}
+
+/* Detached Left Spatial Rail & Right Quick Capsule */
+.aether-jarvis-dark .glass-rail {
+  background: linear-gradient(
+    165deg,
+    rgba(12, 16, 26, 0.86) 0%,
+    rgba(5, 7, 13, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 54px rgba(0, 0, 0, 0.76);
+}
+
+/* Secondary Surfaces inside Sections */
+.aether-jarvis-dark .glass-surface {
+  background: linear-gradient(
+    160deg,
+    rgba(15, 20, 32, 0.76) 0%,
+    rgba(8, 11, 19, 0.82) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* Interactive Metallic-Chrome Controls */
+.aether-jarvis-dark .glass-control {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.aether-jarvis-dark .glass-control:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(34, 211, 238, 0.14) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  border-color: rgba(34, 211, 238, 0.36);
+}
+
+/* Modals, Spotlight Command Centre & Live Voice HUD */
+.aether-jarvis-dark .glass-modal {
+  background: linear-gradient(
+    165deg,
+    rgba(12, 16, 26, 0.96) 0%,
+    rgba(5, 7, 12, 0.98) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 32px 96px rgba(0, 0, 0, 0.92),
+    0 0 40px rgba(34, 211, 238, 0.08);
+}
+
+/* Liquid-Chrome Input Fields */
+.aether-jarvis-dark .glass-input {
+  background: rgba(7, 10, 17, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: #ffffff;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.aether-jarvis-dark .glass-input:focus {
+  border-color: rgba(34, 211, 238, 0.55);
+  background: rgba(10, 14, 24, 0.95);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.65),
+    0 0 0 3px rgba(34, 211, 238, 0.12);
+}
+
+/* Keep the Hero stage completely clean and uncluttered */
+.aether-jarvis-dark .vision-concentric-rings {
+  background-image: none;
+}
+
+/* Crisp Neutral High-Contrast Typography across all Views */
+.aether-jarvis-dark .text-slate-950,
+.aether-jarvis-dark .text-slate-900 {
+  color: #f8fafc;
+}
+.aether-jarvis-dark .text-slate-800 {
+  color: #e4e4ec;
+}
+.aether-jarvis-dark .text-slate-700 {
+  color: #cbd5e1;
+}
+.aether-jarvis-dark .text-slate-600,
+.aether-jarvis-dark .text-slate-500 {
+  color: #94a3b8;
+}
+.aether-jarvis-dark .placeholder\:text-slate-500::placeholder,
+.aether-jarvis-dark .placeholder\:text-slate-400::placeholder {
+  color: rgba(148, 163, 184, 0.72);
+}
+.aether-jarvis-dark .hover\:text-slate-950:hover,
+.aether-jarvis-dark .hover\:text-slate-900:hover {
+  color: #ffffff;
+}
+
+/* Electric Cyan, Cobalt & Violet Accents */
+.aether-jarvis-dark .text-sky-700,
+.aether-jarvis-dark .text-sky-800,
+.aether-jarvis-dark .text-sky-900,
+.aether-jarvis-dark .text-sky-950 {
+  color: #38bdf8;
+}
+.aether-jarvis-dark .hover\:text-sky-900:hover,
+.aether-jarvis-dark .hover\:text-sky-950:hover {
+  color: #7dd3fc;
+}
+.aether-jarvis-dark .text-cyan-700 {
+  color: #22d3ee;
+}
+.aether-jarvis-dark .text-violet-700,
+.aether-jarvis-dark .text-violet-900 {
+  color: #c084fc;
+}
+.aether-jarvis-dark .text-indigo-700 {
+  color: #a5b4fc;
+}
+.aether-jarvis-dark .text-emerald-700,
+.aether-jarvis-dark .text-emerald-950 {
+  color: #34d399;
+}
+.aether-jarvis-dark .text-amber-700,
+.aether-jarvis-dark .text-amber-800,
+.aether-jarvis-dark .text-amber-900,
+.aether-jarvis-dark .text-amber-950 {
+  color: #fbbf24;
+}
+.aether-jarvis-dark .text-rose-600,
+.aether-jarvis-dark .text-rose-700,
+.aether-jarvis-dark .text-rose-800,
+.aether-jarvis-dark .text-rose-900,
+.aether-jarvis-dark .text-rose-950 {
+  color: #fb7185;
+}
+
+/* Primary CTA Buttons -> Crisp Luminous Platinum-Chrome */
+.aether-jarvis-dark .bg-slate-900 {
+  background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%);
+  color: #030712;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(56, 189, 248, 0.16);
+}
+.aether-jarvis-dark .bg-slate-900:hover,
+.aether-jarvis-dark .hover\:bg-slate-800:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Secondary translucent white utility surfaces -> Obsidian Chrome */
+.aether-jarvis-dark .bg-white,
+.aether-jarvis-dark .bg-white\/90,
+.aether-jarvis-dark .bg-white\/85,
+.aether-jarvis-dark .bg-white\/80,
+.aether-jarvis-dark .bg-white\/75,
+.aether-jarvis-dark .bg-white\/70,
+.aether-jarvis-dark .bg-white\/65,
+.aether-jarvis-dark .bg-white\/60,
+.aether-jarvis-dark .bg-white\/50,
+.aether-jarvis-dark .bg-white\/45 {
+  background-color: rgba(255, 255, 255, 0.045);
+}
+.aether-jarvis-dark .bg-white\/14,
+.aether-jarvis-dark .bg-white\/12 {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+.aether-jarvis-dark .hover\:bg-white:hover,
+.aether-jarvis-dark .hover\:bg-white\/80:hover,
+.aether-jarvis-dark .hover\:bg-white\/70:hover,
+.aether-jarvis-dark .hover\:bg-white\/60:hover,
+.aether-jarvis-dark .hover\:bg-white\/45:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+}
+.aether-jarvis-dark .bg-slate-900\/\[0\.07\],
+.aether-jarvis-dark .bg-slate-900\/\[0\.08\],
+.aether-jarvis-dark .bg-slate-900\/\[0\.06\],
+.aether-jarvis-dark .bg-slate-950\/\[0\.04\] {
+  background-color: rgba(255, 255, 255, 0.055);
+}
+.aether-jarvis-dark .bg-sky-50\/85,
+.aether-jarvis-dark .bg-violet-50\/85 {
+  background-color: rgba(12, 16, 26, 0.85);
+}
+
+/* Hairline Chrome Borders & Dividers */
+.aether-jarvis-dark .border-slate-900\/\[0\.08\],
+.aether-jarvis-dark .border-slate-900\/10,
+.aether-jarvis-dark .border-white\/40,
+.aether-jarvis-dark .border-white\/45,
+.aether-jarvis-dark .border-white\/70 {
+  border-color: rgba(255, 255, 255, 0.10);
+}
+.aether-jarvis-dark .divide-slate-900\/\[0\.08\] > :not(:last-child),
+.aether-jarvis-dark .divide-slate-900\/\[0\.06\] > :not(:last-child) {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle metallic chrome text gradient utility */
+.aether-chrome-text {
+  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 68%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Keep rendered live HTML iframe previews clean white unless styled by user HTML */
+.aether-jarvis-dark iframe {
+  background-color: #ffffff;
+}
+
+.aether-jarvis-dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+.aether-jarvis-dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.35);
+}
+
+
